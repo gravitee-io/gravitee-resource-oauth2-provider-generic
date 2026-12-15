@@ -189,7 +189,7 @@ public class OAuth2GenericResource extends OAuth2Resource<OAuth2ResourceConfigur
             .nodeConfiguration(new SpringEnvironmentConfiguration(applicationContext.getEnvironment()))
             .defaultTarget(target.toString())
             .httpOptions(HttpClientOptionsMapper.INSTANCE.map(configuration().getHttpClientOptions()))
-            .sslOptions(SslOptionsMapper.INSTANCE.map(configuration().getSslOptions()))
+            .sslOptions(SslOptionsMapper.INSTANCE.map(sslOptions))
             .proxyOptions(HttpProxyOptionsMapper.INSTANCE.map(configuration().getHttpProxyOptions()))
             .build()
             .createHttpClient()
