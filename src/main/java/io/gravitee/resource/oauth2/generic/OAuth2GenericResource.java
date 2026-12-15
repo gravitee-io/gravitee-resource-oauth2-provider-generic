@@ -168,6 +168,16 @@ public class OAuth2GenericResource extends OAuth2Resource<OAuth2ResourceConfigur
             authorizationServerUrl.toURL().getFile()
         );
 
+        var sslOptions = configuration().getSslOptions();
+        if (HTTPS_SCHEME.equals(target.getProtocol()) && (sslOptions.isTrustAll() || !sslOptions.isHostnameVerifier())) {
+            log.warn(
+                "OAuth2 resource for {} is configured with trustAll={} and hostnameVerifier={}: the authorization server certificate is not fully verified",
+                target.getHost(),
+                sslOptions.isTrustAll(),
+                sslOptions.isHostnameVerifier()
+            );
+        }
+
         tokenExchangeEndpointURL = resolveTokenExchangeEndpoint(
             configuration().getTokenExchangeEndpoint(),
             sAuthorizationServerUrl,
