@@ -1,3 +1,10 @@
+## [7.0.1](https://github.com/gravitee-io/gravitee-resource-oauth2-provider-generic/compare/7.0.0...7.0.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* verify the authorization server certificate and hostname by default ([ae56d68](https://github.com/gravitee-io/gravitee-resource-oauth2-provider-generic/commit/ae56d680783375989aa16a38afd79713817d2bac))
+
 # [7.0.0](https://github.com/gravitee-io/gravitee-resource-oauth2-provider-generic/compare/6.1.0...7.0.0) (2026-09-15)
 
 
